@@ -1,0 +1,14 @@
+# AUTO-GENERATED - do not edit. Edit request.yaml instead.
+app_id: app1
+scope: HOST_GROUP-ABC123DEF456
+timestamp_rules:
+- name: app1-app-server-ts
+  enabled: true
+  pattern: '%Y-%m-%d %H:%M:%S'
+  timezone: Asia/Kolkata
+  matchers:
+  - attribute: log.source
+    operator: MATCHES
+    values:
+    - /opt/app12345/logs/app.log
+  entry_boundary: '[20'

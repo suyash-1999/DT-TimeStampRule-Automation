@@ -1,0 +1,11 @@
+app_id: app1
+scope: HOST_GROUP-ABC123DEF456      # HOST_GROUP-xxxx, HOST-xxxx, KUBERNETES_CLUSTER-xxxx or environment
+timestamp_rules:
+  - name: app-server-ts
+    pattern: "%Y-%m-%d %H:%M:%S"    # date format used in the log line
+    timezone: Asia/Kolkata
+    entry_boundary: "[20"           # optional - text that starts each new log entry
+    matchers:
+      - attribute: log.source
+        values:
+          - /opt/app12345/logs/app.log
